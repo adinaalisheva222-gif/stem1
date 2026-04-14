@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>STEMBAZA | Галерея жана Башкаруу</title>
+    <style>
+        /* Font Awesome 6 (Free) CDN - ишенимдүү */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: rgba(244, 247, 254, 0.75);
+            --card: rgba(255, 255, 255, 0.85);
+            --card-hover: rgba(255, 255, 255, 0.95);
+            --text: #1e293b;
+            --text-light: #64748b;
+            --primary: #4318ff;
+            --primary-light: #6b4cff;
+            --secondary: #64748b;
+            --danger: #ee5d50;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --border: rgba(255, 255, 255, 0.5);
+        }
+
+        [data-theme="dark"] {
+            --bg: rgba(15, 23, 42, 0.85);
+            --card: rgba(30, 41, 59, 0.8);
+            --card-hover: rgba(30, 41, 59, 0.9);
+            --text: #f1f5f9;
+            --text-light: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            
+            position: relative;
+            background-color: #0a0f1e; /* фон жок болсо колдоочу түс */
+        }
+
+        /* Эгер сүрөт жок болсо, жакшы градиент көрүнөт */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top left, rgba(67, 24, 255, 0.15) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blur-wrapper {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { 
+            font-weight: 800; 
+            font-size: 1.6rem; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px; 
+            cursor: pointer; 
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover { transform: scale(1.05); }
+        .logo i { font-size: 1.8rem; }
+
+        .nav-links { 
+            display: flex; 
+            gap: 30px; 
+            list-style: none; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text); 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .theme-btn {
+            border: none;
+            background: var(--card);
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1.3rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .theme-btn:hover {
+            transform: rotate(180deg);
+            background: var(--primary);
+            color: white;
+        }
+
+        .container { 
+            padding: 30px 5%; 
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page { 
+            display: none; 
+            animation: slideIn 0.5s ease;
+        }
+
+        .page.active { display: block; }
+
+        .hero-section { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            text-align: center; 
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(67, 24, 255, 0.15);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(67, 24, 255, 0.3);
+        }
+
+        .hero-title { 
+            font-size: clamp(3rem, 8vw, 5.5rem); 
+            font-weight: 800; 
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.85) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: float 6s ease-in-out infinite;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 40px;
+            font-weight: 500;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-block { 
+            background: var(--card); 
+            padding: 30px; 
+            border-radius: 24px; 
+            margin-bottom: 25px; 
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-block:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background: var(--card-hover);
+        }
+
+        .info-block h2 { 
+            color: var(--primary); 
+            font-weight: 700; 
+            margin-top: 0; 
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-block p {
+            line-height: 1.8;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .filter-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 12px; 
+            margin-bottom: 40px; 
+            flex-wrap: wrap;
+            padding: 20px;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn { 
+            padding: 12px 24px; 
+            border-radius: 16px; 
+            border: none;
+            background: rgba(67, 24, 255, 0.1); 
+            color: var(--text); 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+        }
+
+        .filter-btn:hover {
+            background: rgba(67, 24, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
+            color: white;
+            box-shadow: 0 10px 25px rgba(67, 24, 255, 0.3);
+        }
+
+        .inv-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 25px; 
+        }
+
+        .inv-card { 
+            background: var(--card); 
+            border-radius: 24px; 
+            padding: 15px; 
+            box-shadow: var(--shadow); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .inv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .inv-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: var(--shadow-hover);
+            background: var(--card-hover);
+        }
+
+        .inv-card:hover::before { transform: scaleX(1); }
+
+        .inv-card img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 16px;
+            transition: transform 0.4s;
+            background: #e2e8f0;
+        }
+
+        .inv-card:hover img { transform: scale(1.03); }
+
+        .inv-card-content { padding: 15px 10px 10px; }
+
+        .inv-card h3 { 
+            margin: 0; 
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .inv-card .category {
+            color: var(--primary); 
+            font-weight: 600; 
+            margin: 8px 0;
+            font-size: 0.85rem;
+            display: inline-block;
+            background: rgba(67, 24, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .inv-card .location {
+            font-size: 0.9rem; 
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        .inv-card .quantity-badge {
+            display: inline-block;
+            background: rgba(67, 24, 255, 0.15);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 12px;
+            color: var(--primary);
+        }
+
+        .manage-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .add-form {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        .add-form h3 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        input, textarea, select { 
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid rgba(67, 24, 255, 0.15); 
+            border-radius: 14px; 
+            background: rgba(255,255,255,0.6); 
+            font-family: inherit; 
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(67, 24, 255, 0.3);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(67, 24, 255, 0.4);
+        }
+
+        .table-container {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: rgba(67, 24, 255, 0.08); }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(67, 24, 255, 0.2);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+        }
+
+        tr:hover { background: rgba(67, 24, 255, 0.03); }
+
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-delete:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(238, 93, 80, 0.4);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(67, 24, 255, 0.05);
+            border-radius: 14px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(67, 24, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-box { 
+            background: var(--card); 
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .contact-box h2 { 
+            text-align: center; 
+            font-weight: 700; 
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .btn-wa { 
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            border-radius: 14px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            width: 100%; 
+            font-size: 1.1rem; 
+            transition: all 0.3s; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        footer { 
+            background: var(--card); 
+            padding: 50px 5%; 
+            margin-top: 60px; 
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .footer-section h4 { 
+            margin-bottom: 20px; 
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a { 
+            font-size: 0.95rem; 
+            opacity: 0.8; 
+            text-decoration: none; 
+            color: var(--text); 
+            display: block; 
+            margin: 10px 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(67, 24, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            transition: all 0.3s;
+            margin: 0;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom { 
+            text-align: center; 
+            margin-top: 40px; 
+            padding-top: 25px; 
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem; 
+            opacity: 0.7;
+            color: var(--text);
+        }
+
+        @media (max-width: 1024px) {
+            .manage-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            nav { 
+                flex-direction: column; 
+                padding: 15px;
+                gap: 15px;
+            }
+            .nav-links { 
+                gap: 20px; 
+                font-size: 0.85rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-title { font-size: 2.5rem; }
+            .container { padding: 20px; }
+            .filter-container { padding: 15px; }
+            .filter-btn { padding: 10px 18px; font-size: 0.85rem; }
+            .inv-grid { grid-template-columns: 1fr; }
+            .info-block { padding: 20px; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="blur-wrapper">
+    <nav>
+        <div class="logo" onclick="openPage('home')">
+            <i class="fas fa-atom"></i>
+            STEM Innovation College
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="openPage('home')"><i class="fas fa-home"></i> Башкы</a></li>
+            <li><a onclick="openPage('inventory')"><i class="fas fa-images"></i> Галерея</a></li>
+            <li><a onclick="openPage('manage')"><i class="fas fa-sliders-h"></i> Башкаруу</a></li>
+            <li><a onclick="openPage('contact')"><i class="fas fa-phone-alt"></i> Байланыш</a></li>
+        </ul>
+        <button class="theme-btn" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <div class="container">
+        <!-- БАШКЫ БЕТ (фон сүрөтү JPG форматында кошулду) -->
+        <div id="home" class="page active">
+            <div class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80&fm=jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 32px; padding: 40px 20px; margin-bottom: 30px; position: relative; box-shadow: 0 20px 35px rgba(0,0,0,0.2);">
+                <div style="backdrop-filter: blur(3px); background-color: rgba(0,0,0,0.4); border-radius: 32px; padding: 20px;">
+                    <div class="hero-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        Инновациялык билим берүү
+                    </div>
+                    <h1 class="hero-title">STEMBAZA</h1>
+                    <p class="hero-subtitle">Материалдык-техникалык базаны санариптештирүү системасы</p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <h2><i class="fas fa-lightbulb"></i> STEM деген эмне?</h2>
+                <p>STEM — бул илим (Science), технология (Technology), инженерия (Engineering) жана математика (Mathematics) деген түшүнүктөрдү бириктирген заманбап билим берүү багыты. Биздин колледж студенттерге практикалык инновацияларды жаратууга мүмкүнчүлүк берет.</p>
+            </div>
+
+            <div class="info-block">
+                <h2><i class="fas fa-database"></i> Бул система эмне үчүн керек?</h2>
+                <p>Биздин материалдык базабызды санариптештирүү — бул ачык-айкындуулук жана ылдамдык. Студенттер жана мугалимдер каалаган убакта жабдыктын бар-жогун текшерип, маалымат ала алышат.</p>
+            </div>
+        </div>
+
+        <!-- ГАЛЕРЕЯ БӨЛҮМҮ -->
+        <div id="inventory" class="page">
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterData('Баары', this)"><i class="fas fa-th-large"></i> Галерея</button>
+                
+            </div>
+            <div class="inv-grid" id="invList"></div>
+        </div>
+
+        <!-- БАШКАРУУ БӨЛҮМҮ -->
+        <div id="manage" class="page">
+            <div class="manage-grid">
+                <div class="add-form">
+                    <h3><i class="fas fa-plus-circle"></i> Жаңы жабдуу кошуу</h3>
+                    <div class="form-group">
+                        <label>Жабдуунун аталышы</label>
+                        <input type="text" id="itemName" placeholder="Мисалы: MacBook Pro M3">
+                    </div>
+                    <div class="form-group">
+                        <label>Категория</label>
+                        <select id="itemCat">
+                            <option value="Компьютер">Компьютер</option>
+                            <option value="Ноутбук">Ноутбук</option>
+                            <option value="Принтер">Принтер</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Кабинет / Жайгашкан жери</label>
+                        <input type="text" id="itemRoom" placeholder="Мисалы: 305-каб / Лаборатория">
+                    </div>
+                    <div class="form-group">
+                        <label>Саны (даана)</label>
+                        <input type="number" id="itemQty" placeholder="1" min="1" value="1">
+                    </div>
+                    <button class="btn-primary" onclick="addItem()">
+                        <i class="fas fa-plus"></i> Кошуу
+                    </button>
+                </div>
+                <div class="table-container">
+                    <h3 style="margin-top: 0; margin-bottom: 20px; color: var(--primary);">
+                        <i class="fas fa-list"></i> Жабдуулар тизмеси
+                    </h3>
+                    <table style="width:100%">
+                        <thead>
+                            <tr><th>ID</th><th>Аты</th><th>Категория</th><th>Саны</th><th>Аркылуулар</th></tr>
+                        </thead>
+                        <tbody id="manageTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- БАЙЛАНЫШ БӨЛҮМҮ -->
+        <div id="contact" class="page">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3><i class="fas fa-info-circle"></i> Байланыш маалыматы</h3>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Дарек</strong><p>Ош ш., Насиридин Исанова 75/2</p></div></div>
+                    <div class="contact-item"><i class="fas fa-phone"></i><div><strong>Телефон</strong><p>+996 558 338 363</p></div></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><p>info@stem.kg</p></div></div>
+                    <div class="contact-item"><i class="fas fa-clock"></i><div><strong>Иштоо убактысы</strong><p>Дш-Жм: 08:00 - 18:00</p></div></div>
+                </div>
+                <div class="contact-box">
+                    <h2><i class="fas fa-paper-plane"></i> Бизге жазыңыз</h2>
+                    <div class="form-group"><label>Аты-жөнүңүз</label><input type="text" id="waName" placeholder="Атыңызды жазыңыз"></div>
+                    <div class="form-group"><label>Группаңыз (милдеттүү эмес)</label><input type="text" id="waGroup" placeholder="Мисалы: CS-202"></div>
+                    <div class="form-group"><label>Билдирүүңүз</label><textarea id="waMsg" rows="4" placeholder="Сурооңуз же сунушуңуз..."></textarea></div>
+                    <button class="btn-wa" onclick="sendWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp аркылуу жөнөтүү</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4><i class="fas fa-atom"></i> STEMBAZA</h4><p>STEM Innovation College материалдык базасын башкаруу системасы.</p><div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-facebook"></i></a></div></div>
+            <div class="footer-section"><h4>Тез шилтемелер</h4><a onclick="openPage('home')">Башкы бет</a><a onclick="openPage('inventory')">Галерея</a><a onclick="openPage('manage')">Башкаруу</a><a onclick="openPage('contact')">Байланыш</a></div>
+            <div class="footer-section"><h4>Байланыш</h4><p><i class="fas fa-phone"></i> +996 558 338 363</p><p><i class="fas fa-envelope"></i> info@stem.kg</p><p><i class="fas fa-location-dot"></i> Ош ш., Насиридин Исанова 75/2</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 STEM Innovation College | Бардык укуктар корголгон | Кыргызстан, Ош</p></div>
+    </footer>
+</div>
+
+<script>
+    // ---------- БАЗАЛЫК МААЛЫМАТ (жабдуулар) ----------
+    let data = [
+        { id: 1, name: "iMac Retina 5K 27-inch", cat: "Компьютер", room: "305-каб", qty: 15, img: "computer1.jpg", date: "2024-01-15" },
+        { id: 2, name: "Dell Precision 3660 Tower", cat: "Компьютер", room: "201-каб", qty: 10, img: "computer2.jpg", date: "2024-01-20" },
+        { id: 3, name: "MacBook Air M2 2023", cat: "Ноутбук", room: "Коворкинг", qty: 12, img: "laptop1.jpg", date: "2024-02-01" },
+        { id: 4, name: "HP LaserJet Pro MFP", cat: "Принтер", room: "Канцелярия", qty: 3, img: "printer1.jpg", date: "2024-03-10" }
+    ];
+
+    // Жергиликтүү сүрөттөр жок болсо колдонуучу орун басар
+    const defaultImages = {
+        "Компьютер": "https://placehold.co/600x400/e2e8f0/4318ff?text=Компьютер",
+        "Ноутбук": "https://placehold.co/600x400/e2e8f0/4318ff?text=Ноутбук",
+        "Принтер": "https://placehold.co/600x400/e2e8f0/4318ff?text=Принтер"
+    };
+
+    // Баракчаларды ачуу (ФОН ТУРАКТУУ)
+    function openPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        if(pageId === 'inventory') renderInventory(data);
+        if(pageId === 'manage') renderTable();
+        // Баракчанын башына жылмакай жылуу
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Сүрөттү коопсуз көрсөтүү (эгер жок болсо placeholder)
+    function getSafeImageUrl(item) {
+        if(item.img && item.img !== "" && item.img !== "placeholder.jpg") {
+            // Эгер жергиликтүү файл деп эсептесек, аны колдонобуз, бирок ката кетсе default
+            return item.img;
+        } else {
+            return defaultImages[item.cat] || "https://placehold.co/600x400/e2e8f0/4318ff?text=Жабдык";
+        }
+    }
+
+    // Галереяны рендердөө (сүрөт катасын оңдоо)
+    function renderInventory(items) {
+        const list = document.getElementById('invList');
+        if(!list) return;
+        list.innerHTML = items.map(i => {
+            let imgSrc = getSafeImageUrl(i);
+            return `
+            <div class="inv-card">
+                <img src="${imgSrc}" alt="${i.name}" 
+                     onerror="this.src='https://placehold.co/600x400/e2e8f0/4318ff?text=Сүрөт+жок'">
+                <div class="inv-card-content">
+                    <span class="category"><i class="fas fa-tag"></i> ${i.cat}</span>
+                    <h3>${escapeHtml(i.name)}</h3>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(i.room)}</p>
+                    <span class="quantity-badge"><i class="fas fa-boxes"></i> ${i.qty} даана</span>
+                </div>
+            </div>
+        `}).join('');
+    }
+
+    // HTML ичиндеги кодду коопсуз көрсөтүү
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Фильтрлөө
+    function filterData(cat, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filtered = cat === 'Баары' ? data : data.filter(i => i.cat === cat);
+        renderInventory(filtered);
+    }
+
+    // Башкаруу бөлүмүндөгү таблицаны көрсөтүү
+    function renderTable() {
+        const tbody = document.getElementById('manageTable');
+        if(!tbody) return;
+        tbody.innerHTML = data.map(i => `
+            <tr>
+                <td><i class="fas fa-hashtag" style="opacity:0.5"></i> ${i.id}</td>
+                <td style="font-weight: 600;">${escapeHtml(i.name)}</td>
+                <td><span style="background: rgba(67, 24, 255, 0.1); padding: 4px 12px; border-radius: 20px;">${i.cat}</span></td>
+                <td style="font-weight: 700;">${i.qty} шт</td>
+                <td><button class="btn-delete" onclick="deleteItem(${i.id})"><i class="fas fa-trash"></i> Өчүрүү</button></td>
+            </table>
+        `).join('');
+    }
+
+    // Жаңы жабдуу кошуу
+    function addItem() {
+        const name = document.getElementById('itemName').value.trim();
+        const cat = document.getElementById('itemCat').value;
+        const room = document.getElementById('itemRoom').value.trim();
+        let qty = parseInt(document.getElementById('itemQty').value);
+
+        if(!name) { alert("⛔ Жабдуунун аталышын толтуруңуз!"); return; }
+        if(isNaN(qty) || qty < 1) qty = 1;
+
+        // Категорияга ылайык placeholder сүрөт аты
+        let imgName = "";
+        if(cat === "Компьютер") imgName = "computer_placeholder.jpg";
+        else if(cat === "Ноутбук") imgName = "laptop_placeholder.jpg";
+        else imgName = "printer_placeholder.jpg";
+        
+        const newItem = { 
+            id: Date.now(), 
+            name: name,
+            cat: cat,
+            room: room || "Белгисиз", 
+            qty: qty,
+            img: imgName,
+            date: new Date().toISOString().split('T')[0] 
+        };
+        data.push(newItem);
+        renderTable();
+        // Эгер учурда галерея ачык болсо, аны да жаңыртабыз
+        if(document.getElementById('inventory').classList.contains('active')) {
+            renderInventory(data);
+        }
+        // Форманы тазалоо
+        document.getElementById('itemName').value = ''; 
+        document.getElementById('itemRoom').value = ''; 
+        document.getElementById('itemQty').value = '1';
+        alert("✅ Жабдык ийгиликтүү кошулду!");
+    }
+
+    // Өчүрүү
+    function deleteItem(id) {
+        if(!confirm('Бул жабдууну чын эле өчүрүүнү каалайсызбы?')) return;
+        data = data.filter(i => i.id !== id);
+        renderTable();
+        if(document.getElementById('inventory').classList.contains('active')) {
+            renderInventory(data);
+        }
+        if(document.getElementById('inventory').classList.contains('active') === false && document.getElementById('manage').classList.contains('active')) {
+            // таблица жаңырды
+        }
+    }
+
+    // WhatsApp аркылуу билдирүү жөнөтүү
+    function sendWhatsApp() {
+        const num = "996558338363";
+        const name = document.getElementById('waName').value.trim();
+        const group = document.getElementById('waGroup').value.trim();
+        const msg = document.getElementById('waMsg').value.trim();
+        if(!name) { alert("✏️ Атыңызды жазыңыз!"); return; }
+        if(!msg) { alert("📝 Билдирүүңүздү жазыңыз!"); return; }
+        const text = `*STEMBAZA - Жаңы заявка*%0A%0A👤 *Аты:* ${name}%0A👥 *Группа:* ${group || 'Белгисиз'}%0A📝 *Билдирүү:* ${msg}`;
+        window.open(`https://wa.me/${num}?text=${text}`, '_blank');
+    }
+
+    // Теманы өзгөртүү (караңгы/жарык)
+    function toggleTheme() {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        if(isDark) { 
+            html.removeAttribute('data-theme'); 
+            document.querySelector('.theme-btn i').className = 'fas fa-moon'; 
+        } else { 
+            html.setAttribute('data-theme', 'dark'); 
+            document.querySelector('.theme-btn i').className = 'fas fa-sun'; 
+        }
+    }
+
+    // Баштапкы рендеринг (галерея көрүнөт, бирок active home болгондуктан инвентарь даяр)
+    renderInventory(data);
+    renderTable(); // Башкаруу таблицасы даяр
+
+    // Эгер байланыш же башка бөлүмдө фон туруктуу болот, эч кандай кошумча чара керек эмес
+    // Бардык сүрөт каталарын onerror менен оңдодук
+</script>
+</body>
+</html>
